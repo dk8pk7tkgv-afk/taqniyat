@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقنيات | تحدي التقنية</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --navy:#17243D;
+  --blue:#2864A5;
+  --black:#080B12;
+  --cream:#E9DDC8;
+  --muted:#AAB7C9;
+  --border:#405574;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:20px;
+  background:radial-gradient(circle at top,#243B5F,#080B12 75%);
+  color:var(--cream);
+  font-family:'Cairo',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+button,input { font-family:inherit; }
+button { cursor:pointer; transition:.2s; }
+button:hover { filter:brightness(1.15); transform:translateY(-2px); }
+button:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+
+.hidden { display:none !important; }
+
+.container {
+  width:100%;
+  max-width:820px;
+  background:var(--navy);
+  border:1px solid var(--border);
+  border-radius:25px;
+  padding:28px;
+  box-shadow:0 20px 60px #0009;
+}
+
+.brand {
+  color:#80B8F5;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+h1 { font-size:44px; margin:8px 0; }
+h2 { font-size:25px; margin:12px 0; }
+p { line-height:1.9; color:#D4DCE8; }
+
+.primary {
+  width:100%;
+  border:0;
+  border-radius:13px;
+  padding:14px;
+  background:var(--blue);
+  color:white;
+  font-size:17px;
+  font-weight:800;
+  margin-top:14px;
+}
+
+.secondary {
+  background:#253752;
+  color:var(--cream);
+  border:1px solid #526985;
+  border-radius:12px;
+  padding:11px 16px;
+  font-weight:700;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.tag {
+  background:var(--black);
+  border:1px solid #344765;
+  border-radius:30px;
+  padding:8px 13px;
+  font-size:13px;
+}
+
+.settings-btn {
+  background:#253752;
+  color:var(--cream);
+  border:1px solid #526985;
+  border-radius:30px;
+  padding:8px 14px;
+}
+
+.progress {
+  height:9px;
+  background:var(--black);
+  border-radius:20px;
+  margin:18px 0;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  background:#70A9E8;
+  width:0%;
+  transition:.3s;
+}
+
+.question {
+  font-size:22px;
+  font-weight:800;
+  line-height:1.9;
+  margin:20px 0;
+}
+
+.option {
+  display:block;
+  width:100%;
+  text-align:right;
+  padding:13px 16px;
+  margin:9px 0;
+  border-radius:12px;
+  background:#253752;
+  color:var(--cream);
+  border:1px solid #526985;
+  font-size:16px;
+}
+
+.option.selected {
+  background:var(--blue);
+  border-color:#A5CCF5;
+}
+
+.option:disabled {
+  opacity:1;
+  cursor:default;
+}
+
+.answer-input {
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #526985;
+  background:var(--black);
+  color:var(--cream);
+  font-size:17px;
+  outline:none;
+}
+
+.answer-input:focus {
+  border-color:#80B8F5;
+}
+
+.feedback {
+  margin-top:15px;
+  padding:14px;
+  border-radius:12px;
+  line-height:1.9;
+}
+
+.good {
+  background:#174B3A;
+  color:#C5F4D9;
+}
+
+.bad {
+  background:#59313A;
+  color:#FFD5D5;
+}
+
+.navigation {
+  display:flex;
+  gap:10px;
+  margin-top:17px;
+}
+
+.navigation button { flex:1; }
+
+.numbers {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+.num {
+  width:37px;
+  height:37px;
+  border-radius:9px;
+  border:1px solid #526985;
+  background:#253752;
+  color:var(--cream);
+  font-weight:800;
+}
+
+.num.current {
+  background:var(--blue);
+  border-color:#A5CCF5;
+}
+
+.num.done {
+  background:#174B3A;
+  border-color:#38856A;
+}
+
+.num.wrong {
+  background:#59313A;
+  border-color:#9B5660;
+}
+
+.settings-panel {
+  background:var(--black);
+  padding:18px;
+  border-radius:15px;
+  border:1px solid var(--border);
+  margin:15px 0;
+}
+
+.settings-panel label {
+  display:block;
+  margin:12px 0;
+}
+
+input[type=range] {
+  width:100%;
+  accent-color:#70A9E8;
+}
+
+input[type=checkbox] {
+  accent-color:var(--blue);
+  width:18px;
+  height:18px;
+  vertical-align:middle;
+}
+
+.small {
+  font-size:13px;
+  color:var(--muted);
+}
+
+.divider {
+  border:0;
+  border-top:1px solid var(--border);
+  margin:20px 0;
+}
+
+.result {
+  text-align:center;
+  padding:15px 0;
+}
+
+.result-icon { font-size:65px; }
+
+.score {
+  font-size:62px;
+  font-weight:900;
+  color:#80B8F5;
+}
+
+.result-card {
+  background:var(--black);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px;
+  margin:18px 0;
+}
+
+.stats {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+.stat {
+  background:#253752;
+  border-radius:12px;
+  padding:12px 17px;
+}
+
+@media(max-width:520px) {
+  .container { padding:19px; }
+  h1 { font-size:36px; }
+  .question { font-size:19px; }
+  .navigation { flex-wrap:wrap; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<!-- الصفحة الرئيسية -->
+<section id="home">
+  <div class="brand">✦ عالم التقنية</div>
+  <h1>تقنيات</h1>
+  <h2>اكتشفي عالم التقنية… وتحدّي ذكاءك!</h2>
+
+  <p>
+    مرحبًا بكِ في مغامرة تقنية ممتعة!
+    اختبري معلوماتك، أجيبي عن الأسئلة،
+    واجمعي النقاط لتصبحي نجمة التقنية.
+  </p>
+
+  <hr class="divider">
+
+  <p>
+    ✦ 20 سؤالًا متنوعًا<br>
+    ✦ 5 نقاط لكل إجابة صحيحة<br>
+    ✦ الدرجة النهائية 100 نقطة<br>
+    ✦ تحدّي نفسك واكتشفي قدراتك!
+  </p>
+
+  <button class="primary" onclick="showScreen('instructions')">
+    ابدئي المغامرة ←
+  </button>
+</section>
+
+<!-- التعليمات -->
+<section id="instructions" class="hidden">
+  <div class="brand">قبل البداية</div>
+  <h2>طريقة اللعب</h2>
+
+  <p>١. أجيبي عن الأسئلة العشرين.</p>
+  <p>٢. لكل إجابة صحيحة 5 نقاط.</p>
+  <p>٣. يمكنك الرجوع للأسئلة السابقة والتنقل بينها.</p>
+  <p>٤. ستظهر الإجابة الصحيحة بعد كل إجابة خاطئة.</p>
+  <p>٥. في النهاية ستظهر نتيجتك وعبارة تشجيعية.</p>
+
+  <button class="primary" onclick="startGame()">
+    أنا مستعدة، ابدئي! ✨
+  </button>
+
+  <button class="secondary" onclick="showScreen('home')">
+    رجوع
+  </button>
+</section>
+
+<!-- صفحة الأسئلة -->
+<section id="quiz" class="hidden">
+
+  <div class="topbar">
+    <span class="tag" id="counter">السؤال 1 من 20</span>
+    <span class="tag" id="points">النقاط: 0 / 100</span>
+    <button class="settings-btn" onclick="toggleSettings()">⚙️ الإعدادات</button>
+  </div>
+
+  <!-- الإعدادات -->
+  <div id="settings" class="settings-panel hidden">
+    <h3>⚙️ إعدادات اللعبة</h3>
+
+    <label>
+      <input type="checkbox" id="soundToggle" checked>
+      تشغيل الأصوات 🔊
+    </label>
+
+    <label>مستوى الصوت</label>
+    <input type="range" id="volumeControl" min="0" max="100" value="45">
+
+    <button class="secondary" onclick="toggleSettings()">
+      حفظ وإغلاق
+    </button>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="small" id="type"></div>
+  <div class="question" id="question"></div>
+
+  <div id="answers"></div>
+  <div id="feedback"></div>
+
+  <div class="navigation">
+    <button class="secondary" id="previous" onclick="moveQuestion(-1)">
+      → السابق
+    </button>
+
+    <button class="primary" id="confirm" onclick="checkAnswer()">
+      تأكيد الإجابة
+    </button>
+
+    <button class="secondary" id="next" onclick="moveQuestion(1)">
+      التالي ←
+    </button>
+  </div>
+
+  <hr class="divider">
+
+  <div class="small">
+    أرقام الأسئلة: الأخضر تمت الإجابة، والأزرق السؤال الحالي.
+  </div>
+
+  <div class="numbers" id="numbers"></div>
+
+  <button class="primary" onclick="finishGame()">
+    إنهاء التحدي وعرض النتيجة 🏆
+  </button>
+
+</section>
+
+<!-- النتيجة -->
+<section id="result" class="hidden result">
+
+  <div class="result-icon" id="resultIcon">🏆</div>
+
+  <div class="brand">نهاية التحدي</div>
+
+  <h1 id="resultTitle">مبروك!</h1>
+
+  <div class="score" id="finalScore">0 / 100</div>
+
+  <div class="result-card">
+    <h2 id="resultPhrase"></h2>
+    <p id="resultMessage"></p>
+  </div>
+
+  <div class="stats">
+    <div class="stat" id="correctStat">الصحيحة: 0</div>
+    <div class="stat" id="wrongStat">الخاطئة: 0</div>
+    <div class="stat" id="emptyStat">غير المجابة: 0</div>
+  </div>
+
+  <button class="primary" onclick="startGame()">
+    إعادة اللعب ↻
+  </button>
+
+  <button class="secondary" onclick="showScreen('home')">
+    العودة للرئيسية
+  </button>
+
+</section>
+
+</main>
+
+<script>
+
+// ===============================
+// بنك الأسئلة
+// ===============================
+
+const questions = [
+
+{type:"اختيار من متعدد",q:"أي وسم يُستخدم لإنشاء قائمة مرتبة؟",
+a:["<ul>","<ol>","<li>","<p>"],correct:1},
+
+{type:"صح أو خطأ",q:"الوسم <ul> يُستخدم لإنشاء قائمة غير مرتبة.",
+a:["صح","خطأ"],correct:0},
+
+{type:"اختيار من متعدد",q:"ما الوسم الذي يمثل عنصرًا داخل القائمة؟",
+a:["<li>","<ol>","<body>","<h1>"],correct:0},
+
+{type:"أكملي الفراغ",q:"الوسم الذي يحتوي على المحتوى الظاهر في صفحة الويب هو ____.",
+answer:["body"]},
+
+{type:"اكتشفي الخطأ",q:"نريد إدراج صورة في صفحة الويب، أي وسم نستخدم؟",
+a:["<image>","<picture>","<img>","<photo>"],correct:2},
+
+{type:"اختيار من متعدد",q:"أي وسم يُستخدم لإنشاء رابط تشعبي؟",
+a:["<p>","<a>","<br>","<h2>"],correct:1},
+
+{type:"أكملي الفراغ",q:"الخاصية التي تحدد وجهة الرابط التشعبي هي ____.",
+answer:["href"]},
+
+{type:"صح أو خطأ",q:"الخاصية src تحدد مصدر الصورة.",
+a:["صح","خطأ"],correct:0},
+
+{type:"اختيار من متعدد",q:"ما الوسم المستخدم لكتابة فقرة؟",
+a:["<h1>","<body>","<p>","<ol>"],correct:2},
+
+{type:"صح أو خطأ",q:"الوسم <br> يُستخدم للانتقال إلى سطر جديد.",
+a:["صح","خطأ"],correct:0},
+
+{type:"اختيار من متعدد",q:"كم عدد مستويات العناوين في HTML؟",
+a:["4","5","6","8"],correct:2},
+
+{type:"اختيار من متعدد",q:"ما أكبر مستوى للعناوين؟",
+a:["<h6>","<h1>","<h3>","<h2>"],correct:1},
+
+{type:"صح أو خطأ",q:"الوسم <h6> هو أصغر مستويات العناوين.",
+a:["صح","خطأ"],correct:0},
+
+{type:"اكتشفي الخطأ",q:"في الكود <a>زيارة الموقع</a>، ما الذي ينقص الرابط؟",
+a:["خاصية href","خاصية src","وسم body","وسم p"],correct:0},
+
+{type:"اختيار من متعدد",q:"ما الوسم المستخدم لإدراج صورة؟",
+a:["<img>","<a>","<li>","<br>"],correct:0},
+
+{type:"صح أو خطأ",q:"يمكن استخدام <li> داخل القوائم المرتبة وغير المرتبة.",
+a:["صح","خطأ"],correct:0},
+
+{type:"اختيار من متعدد",q:"أي ترتيب للعناوين من الأكبر إلى الأصغر؟",
+a:["h6 ثم h1","h1 ثم h6","h3 ثم h1","h2 ثم h1"],correct:1},
+
+{type:"أكملي الفراغ",q:"الخاصية التي تحدد ملف الصورة flower.png هي ____.",
+answer:["src"]},
+
+{type:"اختيار من متعدد",q:"ماذا نختار لحفظ التعديلات على صفحة الويب؟",
+a:["Open","Save","Print","Exit"],correct:1},
+
+{type:"اختيار من متعدد",q:"في تخطيط لوحة المفاتيح المستخدم في الدرس، كيف نكتب الرمز < ؟",
+a:["Shift + ز","Ctrl + S","Alt + Tab","Ctrl + P"],correct:0}
+
+];
+
+// ===============================
+// المتغيرات
+// ===============================
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let audioContext = null;
+let audioUnlocked = false;
+
+// ===============================
+// التنقل بين الصفحات
+// ===============================
+
+function showScreen(id) {
+  ["home","instructions","quiz","result"].forEach(x => {
+    document.getElementById(x).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function toggleSettings() {
+  const settings = document.getElementById("settings");
+  settings.classList.toggle("hidden");
+}
+
+// ===============================
+// النقاط
+// ===============================
+
+function getScore() {
+  return answers.reduce((sum,answer) => {
+    return sum + (answer && answer.correct ? 5 : 0);
+  },0);
+}
+
+// ===============================
+// بدء اللعبة
+// ===============================
+
+function startGame() {
+  current = 0;
+  answers = Array(questions.length).fill(null);
+
+  document.getElementById("settings").classList.add("hidden");
+
+  showScreen("quiz");
+  renderQuestion();
+}
+
+// ===============================
+// عرض السؤال
+// ===============================
+
+function renderQuestion() {
+
+  const q = questions[current];
+  const saved = answers[current];
+
+  document.getElementById("counter").textContent =
+    `السؤال ${current+1} من ${questions.length}`;
+
+  document.getElementById("points").textContent =
+    `النقاط: ${getScore()} / 100`;
+
+  document.getElementById("progressFill").style.width =
+    (answers.filter(Boolean).length / questions.length * 100) + "%";
+
+  document.getElementById("type").textContent = q.type;
+  document.getElementById("question").textContent = q.q;
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  document.getElementById("feedback").innerHTML = "";
+
+  if (q.a) {
+
+    q.a.forEach((answer,i) => {
+
+      const b = document.createElement("button");
+
+      b.className = "option";
+      b.textContent = answer;
+
+      if (saved && saved.value === i) {
+        b.classList.add("selected");
+      }
+
+      if (saved) b.disabled = true;
+
+      b.onclick = () => selectAnswer(i,b);
+
+      area.appendChild(b);
+
+    });
+
+  } else {
+
+    const input = document.createElement("input");
+
+    input.className = "answer-input";
+    input.id = "written";
+    input.placeholder = "اكتبي إجابتك هنا...";
+    input.value = saved ? saved.value : "";
+    input.disabled = !!saved;
+
+    area.appendChild(input);
+  }
+
+  if (saved) {
+    showFeedback(saved,q);
+  }
+
+  document.getElementById("confirm").classList.toggle("hidden",!!saved);
+
+  document.getElementById("previous").disabled = current === 0;
+  document.getElementById("next").disabled = current === questions.length - 1;
+
+  renderNumbers();
+}
+
+// ===============================
+// اختيار الإجابة
+// ===============================
+
+function selectAnswer(i,b) {
+
+  document.querySelectorAll(".option").forEach(x => {
+    x.classList.remove("selected");
+  });
+
+  b.classList.add("selected");
+}
+
+// ===============================
+// قراءة الإجابة
+// ===============================
+
+function getSelected() {
+
+  const q = questions[current];
+
+  if (q.a) {
+
+    const selected = document.querySelector(".option.selected");
+
+    if (!selected) return null;
+
+    return Array.from(document.querySelectorAll(".option")).indexOf(selected);
+
+  }
+
+  const input = document.getElementById("written");
+
+  return input.value.trim() || null;
+}
+
+// ===============================
+// تأكيد الإجابة
+// ===============================
+
+function checkAnswer() {
+
+  if (answers[current]) return;
+
+  const q = questions[current];
+  const value = getSelected();
+
+  if (value === null) {
+    alert("اختاري إجابة أو اكتبيها أولًا!");
+    return;
+  }
+
+  let correct = false;
+
+  if (q.a) {
+
+    correct = value === q.correct;
+
+  } else {
+
+    correct = q.answer.some(x =>
+      normalize(x) === normalize(value)
+    );
+
+  }
+
+  answers[current] = {
+    value:value,
+    correct:correct
+  };
+
+  playTone(correct ? "correct" : "wrong");
+
+  renderQuestion();
+}
+
+// ===============================
+// تنظيف إجابات الفراغ
+// ===============================
+
+function normalize(value) {
+
+  return String(value)
+    .trim()
+    .toLowerCase()
+    .replace(/[<>]/g,"")
+    .replace(/\s+/g,"");
+}
+
+// ===============================
+// إظهار الإجابة الصحيحة
+// ===============================
+
+function showFeedback(saved,q) {
+
+  const feedback = document.getElementById("feedback");
+
+  if (saved.correct) {
+
+    const box = document.createElement("div");
+    box.className = "feedback good";
+    box.textContent = "أحسنتِ! إجابة صحيحة +5 نقاط ✨";
+
+    feedback.appendChild(box);
+
+  } else {
+
+    const box = document.createElement("div");
+    box.className = "feedback bad";
+
+    const title = document.createElement("div");
+    title.textContent = "إجابة غير صحيحة، لا بأس! 💙";
+
+    const answer = document.createElement("div");
+    answer.style.marginTop = "8px";
+    answer.textContent = "الإجابة الصحيحة هي: " +
+      (q.a ? q.a[q.correct] : q.answer[0]);
+
+    box.appendChild(title);
+    box.appendChild(answer);
+
+    feedback.appendChild(box);
+  }
+}
+
+// ===============================
+// التنقل السابق والتالي
+// ===============================
+
+function moveQuestion(direction) {
+
+  const next = current + direction;
+
+  if (next < 0 || next >= questions.length) return;
+
+  current = next;
+
+  renderQuestion();
+}
+
+// ===============================
+// أرقام الأسئلة
+// ===============================
+
+function renderNumbers() {
+
+  const area = document.getElementById("numbers");
+  area.innerHTML = "";
+
+  questions.forEach((q,i) => {
+
+    const b = document.createElement("button");
+
+    b.className = "num";
+    b.textContent = i + 1;
+
+    if (i === current) {
+      b.classList.add("current");
+    }
+
+    if (answers[i]) {
+      b.classList.add(answers[i].correct ? "done" : "wrong");
+    }
+
+    b.onclick = () => {
+      current = i;
+      renderQuestion();
+    };
+
+    area.appendChild(b);
+
+  });
+}
+
+// ===============================
+// إنهاء اللعبة والنتيجة
+// ===============================
+
+function finishGame() {
+
+  const unanswered = answers.filter(x => !x).length;
+
+  if (unanswered > 0) {
+
+    const agree = confirm(
+      `باقي ${unanswered} سؤالًا لم تتم الإجابة عنها. هل تريدين إنهاء التحدي؟`
+    );
+
+    if (!agree) return;
+  }
+
+  const score = getScore();
+
+  const correct = answers.filter(x => x && x.correct).length;
+  const wrong = answers.filter(x => x && !x.correct).length;
+
+  let title,phrase,message,icon;
+
+  if (score >= 90) {
+
+    title = "مبرووووك!";
+    phrase = "أنتِ نجمة التقنية! ⭐";
+    message = "أبدعتِ في تحدي تقنيات! أثبتِ أن الإبداع والمعرفة يصنعان التميز. استمري في اكتشاف عالم التقنية، فالقادم أجمل!";
+    icon = "🏆";
+
+  } else if (score >= 70) {
+
+    title = "إنجاز رائع!";
+    phrase = "معرفتك التقنية تتطور! ✨";
+    message = "أداء جميل! لديكِ معلومات رائعة، واصلي التعلم والتجربة لتصلي إلى القمة.";
+    icon = "🥇";
+
+  } else if (score >= 50) {
+
+    title = "أحسنتِ!";
+    phrase = "كل سؤال قرّبك من المعرفة 💙";
+    message = "خطوة جميلة في عالم التقنية! تعلّمي من إجاباتك، وستكون محاولتك القادمة أفضل.";
+    icon = "🌟";
+
+  } else {
+
+    title = "لا تستسلمين!";
+    phrase = "المحاولة القادمة فرصتك للتألق!";
+    message = "كل بداية تحتاج إلى تدريب. راجعي الإجابات الصحيحة وحاولي مرة أخرى، فأنتِ قادرة على التطور!";
+    icon = "💡";
+
+  }
+
+  document.getElementById("resultIcon").textContent = icon;
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("finalScore").textContent = score + " / 100";
+  document.getElementById("resultPhrase").textContent = phrase;
+  document.getElementById("resultMessage").textContent = message;
+
+  document.getElementById("correctStat").textContent = "الصحيحة: " + correct;
+  document.getElementById("wrongStat").textContent = "الخاطئة: " + wrong;
+  document.getElementById("emptyStat").textContent = "غير المجابة: " + unanswered;
+
+  showScreen("result");
+
+  playTone("win");
+}
+
+// ===============================
+// نظام الأصوات
+// ===============================
+
+function playTone(kind) {
+
+  const soundToggle = document.getElementById("soundToggle");
+  const volumeControl = document.getElementById("volumeControl");
+
+  if (!soundToggle || !soundToggle.checked) return;
+
+  const volume = Number(volumeControl.value) / 100;
+
+  if (volume === 0) return;
+
+  try {
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioCtx) return;
+
+    if (!audioContext) {
+      audioContext = new AudioCtx();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const patterns = {
+
+      click:[520],
+
+      correct:[660,880],
+
+      wrong:[220,180],
+
+      win:[523,659,784,1047]
+
+    };
+
+    const notes = patterns[kind] || [440];
+
+    notes.forEach((freq,i) => {
+
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      const start = audioContext.currentTime + i * 0.15;
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = freq;
+
+      gain.gain.setValueAtTime(0,start);
+
+      gain.gain.linearRampToValueAtTime(
+        volume * 0.12,
+        start + 0.025
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        start + 0.20
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(start);
+      oscillator.stop(start + 0.22);
+
+    });
+
+  } catch(error) {
+
+    console.log("تعذر تشغيل الصوت",error);
+
+  }
+}
+
+// ===============================
+// صوت النقر للأزرار
+// ===============================
+
+document.addEventListener("click",function(event) {
+
+  const button = event.target.closest("button");
+
+  if (!button || button.disabled) return;
+
+  // لا نكرر صوت النقر مع أصوات الإجابة أو الفوز
+  const specialButtons = [
+    "confirm",
+  ];
+
+  if (specialButtons.includes(button.id)) return;
+
+  if (button.closest("#result") &&
+      button.textContent.includes("إنهاء")) return;
+
+  playTone("click");
+
+});
+
+// ===============================
+// نهاية الكود
+// ===============================
+
+</script>
+
+</body>
+</html>
